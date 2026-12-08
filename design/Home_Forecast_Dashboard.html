@@ -1,0 +1,440 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Forecast Dashboard — Canopy Weather</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="37b44c02f993f169===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0E5647',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2E6F5E',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE3',
+        'on-secondary-container': '#4D2600',
+        'tertiary': '#753C32',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDAD4',
+        'on-tertiary-container': '#380D07',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'background': '#F8FAF7',
+        'on-background': '#191C1B',
+        'surface': '#F8FAF7',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F4F1',
+        'surface-container': '#ECEEEB',
+        'surface-container-high': '#E7E9E6',
+        'surface-container-highest': '#E1E3E0',
+        'on-surface': '#191C1B',
+        'surface-variant': '#DBE5DF',
+        'on-surface-variant': '#3F4945',
+        'outline': '#6F7975',
+        'outline-variant': '#BFC9C4',
+        'inverse-surface': '#2E312F',
+        'inverse-on-surface': '#EFF1EE',
+        'inverse-primary': '#92D3BF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-sm-md': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;family=Outfit:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col bg-surface pb-24">
+
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-3 flex items-center justify-between gap-gutter-sm">
+      <a href="../saved-cities/SavedCitiesOverview.html" class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant px-3 py-1.5 hover:bg-surface-container-low transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">location_on</span>
+        <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Seattle, WA</span>
+        <span class="material-symbols-outlined text-title-sm text-on-surface-variant" aria-hidden="true">expand_more</span>
+      </a>
+
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: button-icon -->
+        <a href="../saved-cities/SavedCitiesOverview.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Search locations" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+        </a>
+
+        <a href="../radar-map/InteractiveRadarMap.html" aria-label="2 active weather alerts" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <!-- COMPONENT: badge-numeric -->
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-error text-on-error font-mono text-mono-sm tabular-nums">
+            <span data-design-text-token="mono-sm">2</span>
+          </span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- Storm / Advisory Banner -->
+      <section aria-label="Active weather alert">
+        <a href="../radar-map/InteractiveRadarMap.html" class="block rounded-lg bg-warning-container border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm-md hover:bg-secondary-container transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-sm-md">
+            <span class="material-symbols-outlined text-headline-md text-on-warning-container" aria-hidden="true">warning</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-warning-container">Coastal wind advisory until 9:00 PM</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-warning-container">Gusts up to 28 mph along Puget Sound</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-title-lg text-on-warning-container shrink-0" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+
+      <!-- Hero Current Conditions Card -->
+      <section aria-label="Current weather">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Now · Updated 8:55 PM</span>
+              <div class="flex items-baseline gap-gutter-sm">
+                <!-- COMPONENT: typography-display -->
+                <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl-mobile" class="font-display text-display-xl-mobile text-on-surface tabular-nums">58°</h1>
+                <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface-variant">Partly cloudy</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">Feels like 55° · High 62° · Low 47°</p>
+            </div>
+            <div class="w-14 h-14 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-lg text-secondary" aria-hidden="true">partly_cloudy_day</span>
+            </div>
+          </div>
+
+          <!-- Commute & Outdoor Quick Summary -->
+          <div class="rounded-md bg-surface-container-low p-gutter-sm-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">commute</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface text-pretty">Dry morning commute; light showers arrive after 4:30 PM.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Hourly Strip -->
+      <section aria-label="Hourly forecast" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Hourly forecast</h2>
+          <a href="../hourly-health/HourlyHealthDetails.html" class="font-label text-label-md text-primary hover:underline">
+            <span data-design-text-token="label-md">Full timeline</span>
+          </a>
+        </div>
+
+        <div class="rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-md grid grid-cols-5 gap-gutter-sm text-center">
+          <div class="flex flex-col items-center gap-1.5 rounded-md bg-surface-variant p-2">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">Now</span>
+            <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">partly_cloudy_day</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">58°</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">10%</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5 p-2">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">10P</span>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">cloud</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">55°</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">15%</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5 p-2">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">11P</span>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">cloud</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">53°</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">20%</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5 p-2">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">12A</span>
+            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">rainy</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">51°</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">45%</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5 p-2">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1A</span>
+            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">rainy</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">49°</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">60%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Glanceable 2-Column Health & Atmosphere Tiles -->
+      <section aria-label="Air quality, UV, and wind" class="grid grid-cols-2 gap-gutter-sm-md items-stretch">
+        <a href="../hourly-health/HourlyHealthDetails.html" class="h-full rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm hover:bg-surface-container-low transition-colors duration-state-change">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Air quality</span>
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">air</span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">32</span>
+            <!-- COMPONENT: badge-success -->
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center rounded-full bg-success-container text-on-success-container px-2 py-0.5 font-label text-label-sm">
+              <span data-design-text-token="label-sm">Good</span>
+            </span>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">PM2.5 · 7.4 µg/m³</span>
+        </a>
+
+        <a href="../hourly-health/HourlyHealthDetails.html" class="h-full rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm hover:bg-surface-container-low transition-colors duration-state-change">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">UV index</span>
+            <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">wb_sunny</span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">3</span>
+            <!-- COMPONENT: badge-warning -->
+            <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center rounded-full bg-warning-container text-on-warning-container px-2 py-0.5 font-label text-label-sm">
+              <span data-design-text-token="label-sm">Moderate</span>
+            </span>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Peak 12 PM – 2 PM</span>
+        </a>
+      </section>
+
+      <!-- Live Radar Preview Card -->
+      <section aria-label="Live radar preview">
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm-md">
+            <div class="w-12 h-12 rounded-md bg-surface-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">radar</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Live Doppler radar</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Rain band 18 mi west</p>
+            </div>
+          </div>
+          <a href="../radar-map/InteractiveRadarMap.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-4 py-2 font-label text-label-md hover:bg-primary-container transition-colors duration-state-change shrink-0">
+            <span data-design-text-token="label-md">Open map</span>
+          </a>
+        </article>
+      </section>
+
+      <!-- 7-Day Forecast Card -->
+      <section aria-label="7-day forecast" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">7-day forecast</h2>
+        <div class="rounded-lg bg-surface-container-lowest border border-outline-variant divide-y divide-outline-variant">
+          <div class="px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface w-16">Today</span>
+            <div class="flex items-center gap-2 w-20">
+              <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">partly_cloudy_day</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">15%</span>
+            </div>
+            <div class="flex items-center gap-3 flex-1 justify-end">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">47°</span>
+              <div class="w-16 h-1.5 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full w-3/4 rounded-full bg-primary"></div>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">62°</span>
+            </div>
+          </div>
+
+          <div class="px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface w-16">Tue</span>
+            <div class="flex items-center gap-2 w-20">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">rainy</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">75%</span>
+            </div>
+            <div class="flex items-center gap-3 flex-1 justify-end">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">45°</span>
+              <div class="w-16 h-1.5 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full w-1/2 rounded-full bg-primary"></div>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">56°</span>
+            </div>
+          </div>
+
+          <div class="px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface w-16">Wed</span>
+            <div class="flex items-center gap-2 w-20">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">cloud</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">20%</span>
+            </div>
+            <div class="flex items-center gap-3 flex-1 justify-end">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">44°</span>
+              <div class="w-16 h-1.5 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full w-2/3 rounded-full bg-primary"></div>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">59°</span>
+            </div>
+          </div>
+
+          <div class="px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface w-16">Thu</span>
+            <div class="flex items-center gap-2 w-20">
+              <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">sunny</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">5%</span>
+            </div>
+            <div class="flex items-center gap-3 flex-1 justify-end">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">48°</span>
+              <div class="w-16 h-1.5 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full w-5/6 rounded-full bg-secondary"></div>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">66°</span>
+            </div>
+          </div>
+
+          <div class="px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface w-16">Fri</span>
+            <div class="flex items-center gap-2 w-20">
+              <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">sunny</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">0%</span>
+            </div>
+            <div class="flex items-center gap-3 flex-1 justify-end">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">50°</span>
+              <div class="w-16 h-1.5 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full w-full rounded-full bg-secondary"></div>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">69°</span>
+            </div>
+          </div>
+
+          <div class="px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface w-16">Sat</span>
+            <div class="flex items-center gap-2 w-20">
+              <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">partly_cloudy_day</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">10%</span>
+            </div>
+            <div class="flex items-center gap-3 flex-1 justify-end">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">49°</span>
+              <div class="w-16 h-1.5 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full w-4/5 rounded-full bg-primary"></div>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">64°</span>
+            </div>
+          </div>
+
+          <div class="px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface w-16">Sun</span>
+            <div class="flex items-center gap-2 w-20">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">rainy</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">55%</span>
+            </div>
+            <div class="flex items-center gap-3 flex-1 justify-end">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">46°</span>
+              <div class="w-16 h-1.5 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full w-3/5 rounded-full bg-primary"></div>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">58°</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Android Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-md mx-auto grid grid-cols-4 h-18 px-2 py-2">
+        <a href="HomeForecastDashboard.html" aria-current="page" class="flex flex-col items-center justify-center gap-1">
+          <span class="inline-flex items-center justify-center w-14 h-8 rounded-full bg-surface-variant text-primary">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">partly_cloudy_day</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Forecast</span>
+        </a>
+
+        <a href="../radar-map/InteractiveRadarMap.html" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="inline-flex items-center justify-center w-14 h-8 rounded-full">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">radar</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Radar</span>
+        </a>
+
+        <a href="../saved-cities/SavedCitiesOverview.html" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="inline-flex items-center justify-center w-14 h-8 rounded-full">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">location_city</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Cities</span>
+        </a>
+
+        <a href="../hourly-health/HourlyHealthDetails.html" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="inline-flex items-center justify-center w-14 h-8 rounded-full">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">schedule</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Hourly</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

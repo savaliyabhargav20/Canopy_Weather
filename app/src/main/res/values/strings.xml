@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">Canopy Weather</string>
+    <string name="nav_forecast">Forecast</string>
+    <string name="nav_radar">Radar</string>
+    <string name="nav_cities">Cities</string>
+    <string name="nav_hourly">Hourly</string>
+    <string name="cd_search_locations">Search locations</string>
+    <string name="cd_active_alerts">Active weather alerts</string>
+    <string name="cd_recenter_map">Recenter radar map</string>
+    <string name="cd_toggle_overlay">Toggle radar overlay</string>
+    <string name="cd_play_pause_radar">Play or pause radar timeline</string>
+    <string name="label_hourly_forecast">Hourly forecast</string>
+    <string name="label_full_timeline">Full timeline</string>
+    <string name="label_air_quality">Air quality</string>
+    <string name="label_uv_index">UV index</string>
+    <string name="label_live_doppler_radar">Live Doppler radar</string>
+    <string name="label_open_map">Open map</string>
+    <string name="label_seven_day_forecast">7-day forecast</string>
+    <string name="label_hourly_health_title">Hourly &amp; health</string>
+    <string name="label_air_quality_index">Air quality index</string>
+    <string name="label_hour_by_hour">Hour-by-hour</string>
+    <string name="label_saved_cities">Saved cities</string>
+    <string name="label_add_city">Add city</string>
+    <string name="hint_search_city">Search city or ZIP code</string>
+    <string name="label_current_location">Current location</string>
+</resources>

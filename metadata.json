@@ -1,0 +1,6 @@
+{
+  "name": "Canopy Weather",
+  "description": "Local weather forecast, hourly health and air quality details, interactive Doppler radar, and saved cities overview.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
